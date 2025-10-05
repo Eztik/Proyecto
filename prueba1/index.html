@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+     <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroDefensa - Simulador de Impacto NEO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1> <img src="log.jpg" height="50px">NEO Meteoro</h1>
+      <p class="subtitle">Simulador de Riesgo y Estrategias de Mitigación Planetaria</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🎯 Simulador de Impacto</h2>
+        
+        <div class="control-group">
+          <label>Diámetro del Asteroide (metros):</label>
+          <input type="range" id="diameter" min="10" max="1000" value="100" step="10">
+          <span class="value-display" id="diameterValue">100 m</span>
+        </div>
+
+        <div class="control-group">
+          <label>Velocidad de Impacto (km/s):</label>
+          <input type="range" id="velocity" min="10" max="70" value="20" step="1">
+          <span class="value-display" id="velocityValue">20 km/s</span>
+        </div>
+
+        <div class="control-group">
+          <label>Ángulo de Entrada (grados):</label>
+          <input type="range" id="angle" min="10" max="90" value="45" step="5">
+          <span class="value-display" id="angleValue">45°</span>
+        </div>
+
+        <div class="control-group">
+          <label for="defenseStrategy">Estrategia de Defensa:</label>
+          <select class="coord-input" id="defenseStrategy">
+            <option value="0">0 - Ninguna (Observación Pasiva)</option>
+            <option value="90">1 - Impactador Cinético (Misión DART)</option>
+            <option value="50">2 - Tractor Gravitacional</option>
+            <option value="75">3 - Ablación Láser</option>
+            <option value="100">4 - Fragmentación Nuclear (Último Recurso)</option>
+          </select>
+          <small class="subtitle">Elige una opción. El valor representa el % de energía desviada.</small>
+        </div>
+
+        <div class="control-group">
+          <button class="btn" onclick="iniciarDesafio()">
+            Iniciar Desafío (Gamificación)
+        </button>
+        <div id="challengeStatus" class="alert alert-warning" style="display: none; text-align: center; margin-top: 15px;">
+            🚨 **¡ALERTA NEO!** Tiempo restante: 
+            <span id="timerDisplay" style="font-size: 1.2em; font-weight: bold;">15</span>s
+        </div>
+        <div class="control-group">
+          <button class="btn btn-secondary" onclick="calcularImpacto()">🚀 Simular con Parámetros Actuales</button>
+        </div>
+
+        <div class="control-group">
+          <label>Latitud del Impacto:</label>
+          <input type="number" class="coord-input" id="latitude" min="-90" max="90" value="-16.5" step="0.1">
+        </div>
+
+        <div class="control-group">
+          <label>Longitud del Impacto:</label>
+          <input type="number" class="coord-input" id="longitude" min="-180" max="180" value="-68.15" step="0.1">
+        </div>
+
+        <div class="alert alert-warning" id="challengeStatus" style="display:none; text-align: center;">
+          ⏳ Tiempo restante: <span id="timerDisplay">15</span> segundos. ¡Elige tu defensa!
+        </div>
+        <div id="resultados"></div>
+
+      </div>
+
+      <div class="card">
+        <h2>🗺️ Zona de Impacto</h2>
+        <div id="map"></div>
+        <div class="education-section">
+          <h3>Efectos del Impacto</h3>
+          <p id="efectosTexto">Ajusta los parámetros y presiona "Calcular Impacto" para ver los efectos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🛰️ Asteroides Cercanos (NASA)</h2>
+        <div id="nasaData" class="nasa-data">
+          <div class="loading">Cargando datos de la NASA</div>
+      </div>
+
+      <div class="card">
+        <h2>📚 Información Educativa</h2>
+        <div class="education-section">
+          <h3>Diferencias Clave</h3>
+          <p><strong>Asteroide:</strong> Objeto rocoso que orbita el Sol, más grande que un meteoroide.</p>
+          <p><strong>Meteorito:</strong> El fragmento que sobrevive el paso por la atmósfera y llega a la superficie terrestre.</p>
+        </div>
+
+        <div class="education-section" style="margin-top: 15px;">
+          <h3>Consecuencias Históricas y Mitigación</h3>
+          <p><strong>Evento de Tunguska (1908):</strong> Un asteroide de ~50m explotó sobre Siberia, devastando 2,000 km².</p>
+          <p><strong>Impactador Cinético:</strong> Golpear el asteroide con una nave a alta velocidad para cambiar su trayectoria (Misión DART de la NASA, 2022).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
